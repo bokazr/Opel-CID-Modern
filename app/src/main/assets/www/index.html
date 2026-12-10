@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08090b">
+<title>Opel CID Modern – Test 0.1 Intro + Sport Upgrade</title>
+<style>
+:root{--bg:#08090b;--panel:#15171b;--red:#e33131;--muted:#92969e;--amber:#e99b24;--white:#f2f2f0}
+*{box-sizing:border-box}body{margin:0;background:#08090b;color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.app{max-width:900px;margin:auto;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#111318,#070809 55%)}
+.top{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#bfc2c8;font-size:12px;border-bottom:1px solid #292c32}
+.brand{font-weight:800;letter-spacing:2px;color:#fff}.status{display:flex;gap:12px;align-items:center}
+main{flex:1;padding:16px 14px 90px}
+.page{display:none}.page.active{display:block}
+h1{font-size:19px;letter-spacing:1.6px;margin:6px 0 16px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.gauge{aspect-ratio:1;border:7px solid #292d34;border-top-color:var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#1b1e24,#08090b 68%);box-shadow:0 0 20px #000 inset}
+.gauge .val{font-size:clamp(32px,9vw,56px);font-weight:700;font-variant-numeric:tabular-nums}.gauge .unit{font-size:12px;color:#b9bdc5;letter-spacing:2px}.gauge .name{font-size:10px;color:#8d929b;letter-spacing:2px;margin-top:9px}
+.middata{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:#171a20;border:1px solid #292d34;border-radius:10px;padding:12px 7px;text-align:center}.tile b{font-size:20px;display:block}.tile small{color:#9da2ac;font-size:9px;letter-spacing:1px}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.action{border:1px solid #3a3e46;background:#191c22;color:#eee;border-radius:9px;padding:12px 4px;font-size:10px;font-weight:bold;letter-spacing:.5px}
+.action.primary{border-color:var(--red);background:#341719;color:#ffdddd}
+.cid{background:#e5e5e1;color:#171717;border-radius:4px;padding:15px 14px;min-height:330px;font-family:"Courier New",monospace;box-shadow:0 0 0 5px #202329,0 12px 25px #000}
+.cidhead{display:flex;justify-content:space-between;border-bottom:1px solid #555;padding-bottom:7px;font-size:11px}
+.cidmenu{padding:18px 0 12px;line-height:1.85;font-size:17px}.selected{background:#d58a20;color:#fff;padding:2px 8px;display:inline-block;min-width:100%}
+.cidfoot{border-top:1px solid #555;padding-top:8px;display:flex;justify-content:space-between;font-size:12px}
+.cidbuttons{display:flex;gap:8px;margin-top:14px}.cidbuttons button{flex:1}
+.screen{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center;color:#eee;font-family:"Courier New",monospace}
+.screen.show{display:flex}.screeninner{width:min(90vw,620px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:20px;border:1px solid #444}
+.opelmark{font-size:clamp(80px,23vw,150px);text-align:center;line-height:1;color:#eee}.opelmark span{display:block;font-size:17px;letter-spacing:7px;margin-top:10px}
+.sdata{text-align:right;font-size:clamp(19px,5vw,34px);line-height:1.8}.sdata small{font-size:14px}.screenhint{position:absolute;bottom:20px;color:#666;font-size:10px;letter-spacing:2px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#101216;border-top:1px solid #343840;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.nav button{background:none;border:0;color:#9298a2;font-size:10px;padding:7px 2px}.nav button strong{display:block;font-size:11px;margin-top:5px}.nav button.active{color:#ff5555}
+.settingsrow{display:flex;justify-content:space-between;align-items:center;background:#171a20;padding:14px;border-radius:9px;margin:9px 0}
+input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
+.note{color:#8d929b;font-size:11px;line-height:1.5;margin-top:15px}
+@media(min-width:650px){main{padding:24px 28px 90px}.gauges{max-width:620px;margin:25px auto}.middata{max-width:700px;margin:auto}.toolbar{max-width:700px;margin:20px auto}.cid{max-width:680px;margin:auto}.cidbuttons{max-width:680px;margin:15px auto}}
+/* SPORT HOME – visual update based on the user's reference photo */
+.sportdash{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.72fr) minmax(0,1fr);gap:12px;align-items:center;margin:10px auto 8px;max-width:850px}
+.sportgauge{position:relative;aspect-ratio:1;border:6px solid #282b32;border-top-color:#ed3038;border-right-color:#a91d25;border-radius:50%;background:radial-gradient(circle at 50% 45%,#20232a 0,#0c0d11 66%,#050506 100%);box-shadow:0 0 0 2px #08090b,0 0 18px #000 inset,0 0 14px #8d111a33;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.sportgauge:before{content:"";position:absolute;inset:7px;border:1px solid #555963;border-radius:50%;opacity:.65}
+.sportgauge:after{content:"";position:absolute;left:50%;top:50%;width:43%;height:3px;background:linear-gradient(90deg,#ed3038,#ff5960);transform-origin:0 50%;transform:rotate(140deg);box-shadow:0 0 7px #ed3038}
+.gauge-scale{position:absolute;inset:10%;border-radius:50%;color:#e7e8ec;font-size:clamp(9px,1.6vw,15px);font-style:italic;font-weight:bold}
+.gauge-scale span{position:absolute;transform:translate(-50%,-50%)}
+.gauge-scale .p1{left:18%;top:77%}.gauge-scale .p2{left:12%;top:57%}.gauge-scale .p3{left:20%;top:34%}.gauge-scale .p4{left:39%;top:15%}.gauge-scale .p5{left:62%;top:15%}.gauge-scale .p6{left:82%;top:34%}.gauge-scale .p7{left:88%;top:57%}.gauge-scale .p8{left:78%;top:78%}
+.sportgauge .val{z-index:1;font-size:clamp(30px,6vw,58px);font-weight:500;font-style:italic;line-height:1}
+.sportgauge .unit{z-index:1;margin-top:7px;font-size:clamp(10px,1.6vw,14px);color:#d9dce2;letter-spacing:.5px}
+.sportgauge .name{display:none}
+.sportcenter{min-width:0;text-align:left}
+.sportlogo{height:48px;display:flex;justify-content:center;align-items:center}.sportlogo img{width:84px;height:48px;object-fit:contain;filter:drop-shadow(0 0 7px #c51d2855)}
+.sportline{height:2px;background:linear-gradient(90deg,transparent,#d51f2b,transparent);margin:5px 0 10px}
+.sportstats{display:grid;gap:8px}
+.sportstat{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:7px;font-size:clamp(12px,1.9vw,19px);white-space:nowrap}
+.sportstat .ico{font-size:21px;color:#e8e9ed;text-align:center}
+.sportstat .number{font-variant-numeric:tabular-nums}
+.sporttemp{text-align:center;font-size:clamp(16px,2.4vw,22px);font-weight:bold;margin-top:8px}
+.sportextras{display:flex;justify-content:center;gap:18px;color:#9da2ac;font-size:10px;margin:8px auto 0;flex-wrap:wrap}
+.sportextras b{color:#e4e5e8;font-size:12px;margin-left:4px}
+.sportactions{display:flex;justify-content:center;margin:8px 0 0}
+.sportactions .action{padding:6px 14px;font-size:9px;border-radius:4px}
+@media(max-width:560px) and (orientation:portrait){
+ .sportdash{grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+ .sportgauge{width:100%;border-width:5px}
+ .sportcenter{grid-column:1/-1;grid-row:2;max-width:320px;width:100%;margin:0 auto}
+ .sportlogo{height:30px}.sportlogo img{height:30px;width:58px}
+ .sportstats{grid-template-columns:1fr 1fr;gap:6px}
+ .sportstat{font-size:12px;grid-template-columns:22px 1fr}
+ .sportstat .ico{font-size:17px}
+ .sportline{margin:3px 0 7px}
+ .sporttemp{margin-top:5px}
+ .sportextras{gap:10px;margin-top:5px}
+}
+
+
+#opelIntro{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .45s ease}
+#opelIntro.fade{opacity:0;pointer-events:none}
+#opelIntro .introCircle{position:absolute;width:min(38vw,220px);height:min(38vw,220px);border:2px solid #fff;border-radius:50%;opacity:0;animation:introCircle .45s .05s forwards}
+#opelIntro .introMark{position:absolute;width:min(58vw,390px);max-height:38vh;object-fit:contain;opacity:0;clip-path:inset(0 50% 0 50%);animation:introBolt 1s .5s forwards;filter:drop-shadow(0 0 5px #aaa)}
+#opelIntro .introName{position:absolute;top:calc(50% + min(24vw,145px));text-align:center;color:#fff;font:500 clamp(16px,4vw,25px) Arial,sans-serif;letter-spacing:6px;opacity:0;animation:introName .45s 1.55s forwards}
+#opelIntro .introName small{display:block;margin-top:8px;font-size:clamp(10px,2.5vw,13px);letter-spacing:7px;color:#ddd}
+#opelIntro .introGtc{position:absolute;right:18px;bottom:16px;width:clamp(105px,18vw,180px);height:auto;object-fit:contain;opacity:.95}
+#opelIntro .skipIntro{position:absolute;right:14px;top:12px;background:transparent;border:0;color:#777;font:11px Arial,sans-serif;letter-spacing:1px;padding:10px}
+@keyframes introCircle{to{opacity:1}}
+@keyframes introBolt{0%{opacity:0;clip-path:inset(0 50% 0 50%)}55%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes introName{to{opacity:1}}
+@media(orientation:landscape) and (max-height:520px){#opelIntro .introCircle{width:min(28vh,175px);height:min(28vh,175px)}#opelIntro .introMark{width:min(45vh,300px)}#opelIntro .introName{top:calc(50% + min(18vh,105px))}}
+
+</style>
+</head>
+<body>
+<div id="opelIntro">
+ <div class="introCircle"></div>
+ <img class="introMark" src="assets/opel-mark-white.png" alt="Opel">
+ <div class="introName">OPEL<small>CID MODERN</small></div>
+ <img class="introGtc" src="assets/gtc-logo.png" alt="GTC Automultimedije">
+ <button class="skipIntro" onclick="skipOpelIntro()">PRESKOČI ›</button>
+</div>
+
+<div class="app">
+ <div class="top"><span class="brand">OPEL CID MODERN</span><span class="status"><span>DEMO</span><span>● USB</span><span id="clockTop">--:--</span></span></div>
+ <main>
+  <section id="sport" class="page active">
+   <div class="sportdash">
+    <div class="sportgauge">
+     <div class="gauge-scale"><span class="p1">0</span><span class="p2">30</span><span class="p3">60</span><span class="p4">90</span><span class="p5">120</span><span class="p6">180</span><span class="p7">210</span><span class="p8">240</span></div>
+     <div class="val" id="speed">0</div><div class="unit">km/h</div>
+    </div>
+    <div class="sportcenter">
+     <div class="sportlogo"><img src="assets/opel-emblem-red.png" alt="Opel"></div><div class="sportline"></div>
+     <div class="sportstats">
+      <div class="sportstat"><span class="ico">⛽</span><span class="number">5.8 l/100km</span></div>
+      <div class="sportstat"><span class="ico">⛽</span><span class="number">620 km</span></div>
+      <div class="sportstat"><span class="ico">♧</span><span class="number">128.6 km</span></div>
+      <div class="sportstat"><span class="ico">◷</span><span class="number" id="driveTime">2:14 h</span></div>
+     </div>
+     <div class="sportline"></div><div class="sporttemp">+8.5 °C</div>
+    </div>
+    <div class="sportgauge">
+     <div class="gauge-scale"><span class="p1">0</span><span class="p2">1</span><span class="p3">2</span><span class="p4">3</span><span class="p5">4</span><span class="p6">5</span><span class="p7">6</span></div>
+     <div class="val" id="rpm">850</div><div class="unit">x1000 rpm</div>
+    </div>
+   </div>
+   <div class="sportextras">
+    <span>COOLANT <b id="coolant">86°C</b></span>
+    <span>BOOST <b id="boost">0.8 bar</b></span>
+    <span>VOLTAGE <b id="voltage">14.2V</b></span>
+   </div>
+   <div class="sportactions"><button class="action" onclick="showSaver()">◐ SCREENSAVER</button></div>
+  </section>
+  <section id="cid" class="page">
+   <div class="sub">ORIGINAL DISPLAY / BOARD COMPUTER</div><h1>BOARD COMPUTER</h1>
+   <div class="cid">
+    <div class="cidhead"><span>Navi inactive</span><span>◉ ◧ GPS</span></div>
+    <div class="cidmenu">
+     <div>Range <span style="float:right">620 km</span></div>
+     <div>Trip Cons. <span style="float:right">5.8 l/100</span></div>
+     <div class="selected">Consump. <span style="float:right">5.4 l/100</span></div>
+     <div>Inst. Cons. <span style="float:right">6.2 l/100</span></div>
+     <div>Speed <span style="float:right">64 km/h</span></div>
+     <div>Trip Dist. <span style="float:right">128.6 km</span></div>
+    </div>
+    <div class="cidfoot"><span>+8.5°C&nbsp;&nbsp; FM 1</span><span>11:08</span></div>
+   </div>
+   <div class="cidbuttons"><button class="action" onclick="cidMove(-1)">▲ PREVIOUS</button><button class="action" onclick="cidMove(1)">▼ NEXT</button><button class="action primary" onclick="showSaver()">SCREENSAVER</button></div>
+   <p class="note">Vizuelni demo originalnog CID prikaza. Vrednosti su primeri, nisu očitane iz vozila.</p>
+  </section>
+  <section id="diag" class="page">
+   <div class="sub">VEHICLE DIAGNOSTICS</div><h1>DIAGNOSTICS</h1>
+   <div class="tile" style="text-align:left;padding:18px"><small>CONNECTION</small><b style="font-size:18px;margin:8px 0">ELM327 – NOT CONNECTED</b><small>Ovo je test verzija. OBD povezivanje još nije uključeno.</small></div>
+   <div class="toolbar" style="grid-template-columns:1fr 1fr"><button class="action primary" onclick="alert('ELM327 povezivanje biće dodato u sledećoj verziji.')">SCAN ECU</button><button class="action" onclick="alert('Brisanje grešaka biće dostupno nakon OBD povezivanja.')">CLEAR DTC</button></div>
+   <p class="note">Ne prikazujemo lažne dijagnostičke rezultate. Za sada je ovo samo izgled buduće dijagnostičke stranice.</p>
+  </section>
+  <section id="setup" class="page">
+   <div class="sub">APPLICATION PREFERENCES</div><h1>SETUP</h1>
+   <div class="settingsrow"><span>Units</span><b>Metric (km, °C, l/100 km)</b></div>
+   <div class="settingsrow"><span>Language</span><b>Srpski / English</b></div>
+   <div class="settingsrow"><span>Automatic screensaver</span><input type="checkbox" id="autoSaver"></div>
+   <div class="settingsrow"><span>Activate screensaver now</span><button class="action primary" onclick="showSaver()">ACTIVATE</button></div>
+   <p class="note">Test 0.1 • Demo podaci • Nema stvarne ELM327 komunikacije u ovoj verziji.</p>
+  </section>
+ </main>
+ <nav class="nav">
+  <button class="active" data-page="sport" onclick="go('sport')">◉<strong>SPORT</strong></button>
+  <button data-page="cid" onclick="go('cid')">▤<strong>BOARD</strong></button>
+  <button data-page="diag" onclick="go('diag')">⌕<strong>DIAG</strong></button>
+  <button data-page="setup" onclick="go('setup')">⚙<strong>SETUP</strong></button>
+ </nav>
+</div>
+<div id="screensaver" class="screen" onclick="hideSaver()">
+ <div class="screeninner">
+  <div class="opelmark">⊗<span>OPEL</span></div>
+  <div class="sdata"><div id="sTime">11:08</div><div>+8.5 °C</div><div><small id="sDate">09.12.2026</small></div></div>
+ </div>
+ <div class="screenhint">TOUCH TO RETURN</div>
+</div>
+<script>
+let current='sport', menuIndex=2;
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));current=id}
+function showSaver(){document.getElementById('screensaver').classList.add('show');updateTime()}
+function hideSaver(){document.getElementById('screensaver').classList.remove('show')}
+function updateTime(){let d=new Date(),t=d.toLocaleTimeString('sr-RS',{hour:'2-digit',minute:'2-digit'});document.getElementById('clockTop').textContent=t;document.getElementById('sTime').textContent=t;document.getElementById('sDate').textContent=d.toLocaleDateString('sr-RS')}
+function cidMove(n){menuIndex=(menuIndex+n+6)%6;let rows=document.querySelectorAll('.cidmenu div');rows.forEach((r,i)=>r.classList.toggle('selected',i===menuIndex))}
+setInterval(updateTime,1000);updateTime();
+function finishOpelIntro(){
+ const intro=document.getElementById('opelIntro');
+ if(!intro)return;
+ intro.classList.add('fade');
+ setTimeout(()=>{if(intro.parentNode)intro.parentNode.removeChild(intro)},500);
+ clearTimeout(window.opelIntroTimer);
+}
+function skipOpelIntro(){finishOpelIntro()}
+window.opelIntroTimer=setTimeout(finishOpelIntro,3000);
+</script>
+</body></html>
