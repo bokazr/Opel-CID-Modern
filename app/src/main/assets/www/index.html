@@ -123,23 +123,23 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
     </div>
    </div>
    <div class="sportextras">
-    <span>COOLANT <b id="coolant">86°C</b></span>
-    <span>BOOST <b id="boost">0.8 bar</b></span>
-    <span>VOLTAGE <b id="voltage">14.2V</b></span>
+    <span><span data-i18n="coolant">COOLANT</span> <b id="coolant">86°C</b></span>
+    <span><span data-i18n="boost">BOOST</span> <b id="boost">0.8 bar</b></span>
+    <span><span data-i18n="voltage">VOLTAGE</span> <b id="voltage">14.2V</b></span>
    </div>
    <div class="sportactions"><button class="action" onclick="showSaver()">◐ SCREENSAVER</button></div>
   </section>
   <section id="cid" class="page">
-   <div class="sub">ORIGINAL DISPLAY / BOARD COMPUTER</div><h1>BOARD COMPUTER</h1>
+   <div class="sub" data-i18n="boardSub">ORIGINAL DISPLAY / BOARD COMPUTER</div><h1 data-i18n="boardTitle">BOARD COMPUTER</h1>
    <div class="cid">
-    <div class="cidhead"><span>Navi inactive</span><span>◉ ◧ GPS</span></div>
+    <div class="cidhead"><span data-i18n="navi">Navi inactive</span><span>◉ ◧ GPS</span></div>
     <div class="cidmenu">
-     <div>Range <span style="float:right">620 km</span></div>
-     <div>Trip Cons. <span style="float:right">5.8 l/100</span></div>
-     <div class="selected">Consump. <span style="float:right">5.4 l/100</span></div>
-     <div>Inst. Cons. <span style="float:right">6.2 l/100</span></div>
-     <div>Speed <span style="float:right">64 km/h</span></div>
-     <div>Trip Dist. <span style="float:right">128.6 km</span></div>
+     <div><span data-i18n="range">Range</span> <span style="float:right">620 km</span></div>
+     <div><span data-i18n="tripCons">Trip Cons.</span> <span style="float:right">5.8 l/100</span></div>
+     <div class="selected"><span data-i18n="consumption">Consump.</span> <span style="float:right">5.4 l/100</span></div>
+     <div><span data-i18n="instCons">Inst. Cons.</span> <span style="float:right">6.2 l/100</span></div>
+     <div><span data-i18n="speed">Speed</span> <span style="float:right">64 km/h</span></div>
+     <div><span data-i18n="tripDist">Trip Dist.</span> <span style="float:right">128.6 km</span></div>
     </div>
     <div class="cidfoot"><span>+8.5°C&nbsp;&nbsp; FM 1</span><span>11:08</span></div>
    </div>
@@ -147,25 +147,25 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
    <p class="note">Vizuelni demo originalnog CID prikaza. Vrednosti su primeri, nisu očitane iz vozila.</p>
   </section>
   <section id="diag" class="page">
-   <div class="sub">VEHICLE DIAGNOSTICS</div><h1>DIAGNOSTICS</h1>
+   <div class="sub" data-i18n="vehicleDiag">VEHICLE DIAGNOSTICS</div><h1 data-i18n="diagnostics">DIAGNOSTICS</h1>
    <div class="tile" style="text-align:left;padding:18px"><small>CONNECTION</small><b style="font-size:18px;margin:8px 0">ELM327 – NOT CONNECTED</b><small>Ovo je test verzija. OBD povezivanje još nije uključeno.</small></div>
    <div class="toolbar" style="grid-template-columns:1fr 1fr"><button class="action primary" onclick="alert('ELM327 povezivanje biće dodato u sledećoj verziji.')">SCAN ECU</button><button class="action" onclick="alert('Brisanje grešaka biće dostupno nakon OBD povezivanja.')">CLEAR DTC</button></div>
    <p class="note">Ne prikazujemo lažne dijagnostičke rezultate. Za sada je ovo samo izgled buduće dijagnostičke stranice.</p>
   </section>
   <section id="setup" class="page">
-   <div class="sub">APPLICATION PREFERENCES</div><h1>SETUP</h1>
-   <div class="settingsrow"><span>Units</span><b>Metric (km, °C, l/100 km)</b></div>
-   <div class="settingsrow"><span>Language</span><b>Srpski / English</b></div>
-   <div class="settingsrow"><span>Automatic screensaver</span><input type="checkbox" id="autoSaver"></div>
-   <div class="settingsrow"><span>Activate screensaver now</span><button class="action primary" onclick="showSaver()">ACTIVATE</button></div>
+   <div class="sub" data-i18n="appPrefs">APPLICATION PREFERENCES</div><h1>SETUP</h1>
+   <div class="settingsrow"><span data-i18n="units">Units</span><b>Metric (km, °C, l/100 km)</b></div>
+   <div class="settingsrow"><span data-i18n="language">Language</span><select id="languageSelect" onchange="setLanguage(this.value)"><option value="sr">Srpski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="ru">Русский</option><option value="el">Ελληνικά</option><option value="bg">Български</option></select></div>
+   <div class="settingsrow"><span data-i18n="autoSaver">Automatic screensaver</span><input type="checkbox" id="autoSaver"></div>
+   <div class="settingsrow"><span data-i18n="activateNow">Activate screensaver now</span><button class="action primary" onclick="showSaver()">ACTIVATE</button></div>
    <p class="note">Test 0.1 • Demo podaci • Nema stvarne ELM327 komunikacije u ovoj verziji.</p>
   </section>
  </main>
  <nav class="nav">
-  <button class="active" data-page="sport" onclick="go('sport')">◉<strong>SPORT</strong></button>
-  <button data-page="cid" onclick="go('cid')">▤<strong>BOARD</strong></button>
-  <button data-page="diag" onclick="go('diag')">⌕<strong>DIAG</strong></button>
-  <button data-page="setup" onclick="go('setup')">⚙<strong>SETUP</strong></button>
+  <button class="active" data-page="sport" onclick="go('sport')">◉<strong data-i18n="sport">SPORT</strong></button>
+  <button data-page="cid" onclick="go('cid')">▤<strong data-i18n="board">BOARD</strong></button>
+  <button data-page="diag" onclick="go('diag')">⌕<strong data-i18n="diag">DIAG</strong></button>
+  <button data-page="setup" onclick="go('setup')">⚙<strong data-i18n="setup">SETUP</strong></button>
  </nav>
 </div>
 <div id="screensaver" class="screen" onclick="hideSaver()">
@@ -173,16 +173,16 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
   <div class="opelmark"><img src="assets/opel-mark-white.png" alt="Opel"></div>
   <div class="sdata"><div id="sTime">11:08</div><div>+8.5 °C</div><div><small id="sDate">09.12.2026</small></div></div>
  </div>
- <div class="screenhint">TOUCH TO RETURN</div>
+ <div class="screenhint"><span data-i18n="touchReturn">TOUCH TO RETURN</span></div>
 </div>
 <script>
 let current='sport', menuIndex=2;
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));current=id}
 function showSaver(){document.getElementById('screensaver').classList.add('show');updateTime()}
 function hideSaver(){document.getElementById('screensaver').classList.remove('show')}
-function updateTime(){let d=new Date(),t=d.toLocaleTimeString('sr-RS',{hour:'2-digit',minute:'2-digit'});document.getElementById('clockTop').textContent=t;document.getElementById('sTime').textContent=t;document.getElementById('sDate').textContent=d.toLocaleDateString('sr-RS')}
+function updateTime(){let d=new Date(),c=document.documentElement.lang||'sr',loc=({sr:'sr-RS',en:'en-GB',de:'de-DE',fr:'fr-FR',es:'es-ES',ro:'ro-RO',hu:'hu-HU',ru:'ru-RU',el:'el-GR',bg:'bg-BG'})[c]||'sr-RS',t=d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});document.getElementById('clockTop').textContent=t;document.getElementById('sTime').textContent=t;document.getElementById('sDate').textContent=d.toLocaleDateString(loc)}
 function cidMove(n){menuIndex=(menuIndex+n+6)%6;let rows=document.querySelectorAll('.cidmenu div');rows.forEach((r,i)=>r.classList.toggle('selected',i===menuIndex))}
-setInterval(updateTime,1000);updateTime();
+setInterval(updateTime,1000);loadLanguage();updateTime();
 function finishOpelIntro(){
  const intro=document.getElementById('opelIntro');
  if(!intro)return;
@@ -192,5 +192,9 @@ function finishOpelIntro(){
 }
 function skipOpelIntro(){finishOpelIntro()}
 window.opelIntroTimer=setTimeout(finishOpelIntro,3000);
+
+const uiText={"sr":{"language":"Jezik","units":"Jedinice","autoSaver":"Automatski čuvar ekrana","activateNow":"Pokreni čuvar ekrana","touchReturn":"DODIRNI ZA POVRATAK","appPrefs":"PODEŠAVANJA APLIKACIJE","vehicleDiag":"DIJAGNOSTIKA VOZILA","diagnostics":"DIJAGNOSTIKA","boardSub":"ORIGINALNI EKRAN / PUTNI RAČUNAR","boardTitle":"PUTNI RAČUNAR","range":"Domet","tripCons":"Prosečna potrošnja","consumption":"Potrošnja","instCons":"Trenutna potrošnja","speed":"Brzina","tripDist":"Pređena udaljenost","navi":"Navigacija nije aktivna","coolant":"TEMPERATURA MOTORA","boost":"PRITISAK TURBINE","voltage":"NAPON","sport":"SPORT","board":"PUTNI RAČUNAR","diag":"DIJAGNOSTIKA","setup":"PODEŠAVANJA"},"en":{"language":"Language","units":"Units","autoSaver":"Automatic screensaver","activateNow":"Activate screensaver now","touchReturn":"TOUCH TO RETURN","appPrefs":"APPLICATION PREFERENCES","vehicleDiag":"VEHICLE DIAGNOSTICS","diagnostics":"DIAGNOSTICS","boardSub":"ORIGINAL DISPLAY / BOARD COMPUTER","boardTitle":"BOARD COMPUTER","range":"Range","tripCons":"Trip consumption","consumption":"Consumption","instCons":"Instant consumption","speed":"Speed","tripDist":"Trip distance","navi":"Navigation inactive","coolant":"COOLANT","boost":"BOOST","voltage":"VOLTAGE","sport":"SPORT","board":"BOARD","diag":"DIAG","setup":"SETUP"},"de":{"language":"Sprache","units":"Einheiten","autoSaver":"Automatischer Bildschirmschoner","activateNow":"Bildschirmschoner jetzt starten","touchReturn":"BERÜHREN ZUM ZURÜCKKEHREN","appPrefs":"APP-EINSTELLUNGEN","vehicleDiag":"FAHRZEUGDIAGNOSE","diagnostics":"DIAGNOSE","boardSub":"ORIGINALDISPLAY / BORDCOMPUTER","boardTitle":"BORDCOMPUTER","range":"Reichweite","tripCons":"Durchschnittsverbrauch","consumption":"Verbrauch","instCons":"Momentanverbrauch","speed":"Geschwindigkeit","tripDist":"Strecke","navi":"Navigation inaktiv","coolant":"KÜHLMITTEL","boost":"Ladedruck","voltage":"SPANNUNG","sport":"SPORT","board":"BORDCOMPUTER","diag":"DIAGNOSE","setup":"EINSTELLUNGEN"},"fr":{"language":"Langue","units":"Unités","autoSaver":"Écran de veille automatique","activateNow":"Activer l’écran de veille","touchReturn":"TOUCHER POUR REVENIR","appPrefs":"PRÉFÉRENCES DE L’APPLICATION","vehicleDiag":"DIAGNOSTIC DU VÉHICULE","diagnostics":"DIAGNOSTIC","boardSub":"ÉCRAN D’ORIGINE / ORDINATEUR DE BORD","boardTitle":"ORDINATEUR DE BORD","range":"Autonomie","tripCons":"Consommation moyenne","consumption":"Consommation","instCons":"Consommation instantanée","speed":"Vitesse","tripDist":"Distance parcourue","navi":"Navigation inactive","coolant":"LIQUIDE DE REFROIDISSEMENT","boost":"PRESSION TURBO","voltage":"TENSION","sport":"SPORT","board":"ORDINATEUR","diag":"DIAGNOSTIC","setup":"RÉGLAGES"},"es":{"language":"Idioma","units":"Unidades","autoSaver":"Salvapantallas automático","activateNow":"Activar salvapantallas ahora","touchReturn":"TOCA PARA VOLVER","appPrefs":"PREFERENCIAS DE LA APLICACIÓN","vehicleDiag":"DIAGNÓSTICO DEL VEHÍCULO","diagnostics":"DIAGNÓSTICO","boardSub":"PANTALLA ORIGINAL / ORDENADOR DE A BORDO","boardTitle":"ORDENADOR DE A BORDO","range":"Autonomía","tripCons":"Consumo medio","consumption":"Consumo","instCons":"Consumo instantáneo","speed":"Velocidad","tripDist":"Distancia recorrida","navi":"Navegación inactiva","coolant":"REFRIGERANTE","boost":"PRESIÓN TURBO","voltage":"VOLTAJE","sport":"SPORT","board":"ORDENADOR","diag":"DIAGNÓSTICO","setup":"AJUSTES"},"ro":{"language":"Limbă","units":"Unități","autoSaver":"Economizor automat","activateNow":"Activează economizorul","touchReturn":"ATINGE PENTRU A REVENI","appPrefs":"PREFERINȚELE APLICAȚIEI","vehicleDiag":"DIAGNOZĂ VEHICUL","diagnostics":"DIAGNOZĂ","boardSub":"AFIȘAJ ORIGINAL / COMPUTER DE BORD","boardTitle":"COMPUTER DE BORD","range":"Autonomie","tripCons":"Consum mediu","consumption":"Consum","instCons":"Consum instantaneu","speed":"Viteză","tripDist":"Distanță parcursă","navi":"Navigație inactivă","coolant":"LICHID RĂCIRE","boost":"PRESIUNE TURBO","voltage":"TENSIUNE","sport":"SPORT","board":"COMPUTER DE BORD","diag":"DIAGNOZĂ","setup":"SETĂRI"},"hu":{"language":"Nyelv","units":"Mértékegységek","autoSaver":"Automatikus képernyőkímélő","activateNow":"Képernyőkímélő indítása","touchReturn":"ÉRINTSD MEG A VISSZATÉRÉSHEZ","appPrefs":"ALKALMAZÁS BEÁLLÍTÁSAI","vehicleDiag":"JÁRMŰDIAGNOSZTIKA","diagnostics":"DIAGNOSZTIKA","boardSub":"GYÁRI KIJELZŐ / FEDÉLZETI SZÁMÍTÓGÉP","boardTitle":"FEDÉLZETI SZÁMÍTÓGÉP","range":"Hatótáv","tripCons":"Átlagfogyasztás","consumption":"Fogyasztás","instCons":"Pillanatnyi fogyasztás","speed":"Sebesség","tripDist":"Megtett távolság","navi":"Navigáció inaktív","coolant":"HŰTŐFOLYADÉK","boost":"TURBÓNYOMÁS","voltage":"FESZÜLTSÉG","sport":"SPORT","board":"FEDÉLZETI SZÁMÍTÓGÉP","diag":"DIAGNOSZTIKA","setup":"BEÁLLÍTÁSOK"},"ru":{"language":"Язык","units":"Единицы измерения","autoSaver":"Автоматическая заставка","activateNow":"Включить заставку","touchReturn":"КОСНИТЕСЬ ДЛЯ ВОЗВРАТА","appPrefs":"НАСТРОЙКИ ПРИЛОЖЕНИЯ","vehicleDiag":"ДИАГНОСТИКА АВТОМОБИЛЯ","diagnostics":"ДИАГНОСТИКА","boardSub":"ОРИГИНАЛЬНЫЙ ДИСПЛЕЙ / БОРТОВОЙ КОМПЬЮТЕР","boardTitle":"БОРТОВОЙ КОМПЬЮТЕР","range":"Запас хода","tripCons":"Средний расход","consumption":"Расход","instCons":"Мгновенный расход","speed":"Скорость","tripDist":"Пройденное расстояние","navi":"Навигация не активна","coolant":"ТЕМПЕРАТУРА ОЖ","boost":"ДАВЛЕНИЕ ТУРБИНЫ","voltage":"НАПРЯЖЕНИЕ","sport":"СПОРТ","board":"БОРТОВОЙ КОМПЬЮТЕР","diag":"ДИАГНОСТИКА","setup":"НАСТРОЙКИ"},"el":{"language":"Γλώσσα","units":"Μονάδες","autoSaver":"Αυτόματη προφύλαξη οθόνης","activateNow":"Ενεργοποίηση προφύλαξης","touchReturn":"ΑΓΓΙΞΤΕ ΓΙΑ ΕΠΙΣΤΡΟΦΗ","appPrefs":"ΠΡΟΤΙΜΗΣΕΙΣ ΕΦΑΡΜΟΓΗΣ","vehicleDiag":"ΔΙΑΓΝΩΣΤΙΚΑ ΟΧΗΜΑΤΟΣ","diagnostics":"ΔΙΑΓΝΩΣΗ","boardSub":"ΑΥΘΕΝΤΙΚΗ ΟΘΟΝΗ / ΥΠΟΛΟΓΙΣΤΗΣ ΤΑΞΙΔΙΟΥ","boardTitle":"ΥΠΟΛΟΓΙΣΤΗΣ ΤΑΞΙΔΙΟΥ","range":"Αυτονομία","tripCons":"Μέση κατανάλωση","consumption":"Κατανάλωση","instCons":"Στιγμιαία κατανάλωση","speed":"Ταχύτητα","tripDist":"Απόσταση","navi":"Πλοήγηση ανενεργή","coolant":"ΨΥΚΤΙΚΟ","boost":"ΠΙΕΣΗ TURBO","voltage":"ΤΑΣΗ","sport":"ΣΠΟΡ","board":"ΥΠΟΛΟΓΙΣΤΗΣ","diag":"ΔΙΑΓΝΩΣΗ","setup":"ΡΥΘΜΙΣΕΙΣ"},"bg":{"language":"Език","units":"Мерни единици","autoSaver":"Автоматичен скрийнсейвър","activateNow":"Активирай скрийнсейвъра","touchReturn":"ДОКОСНЕТЕ ЗА ВРЪЩАНЕ","appPrefs":"НАСТРОЙКИ НА ПРИЛОЖЕНИЕТО","vehicleDiag":"ДИАГНОСТИКА НА АВТОМОБИЛА","diagnostics":"ДИАГНОСТИКА","boardSub":"ОРИГИНАЛЕН ДИСПЛЕЙ / БОРДОВИ КОМПЮТЪР","boardTitle":"БОРДОВИ КОМПЮТЪР","range":"Пробег","tripCons":"Среден разход","consumption":"Разход","instCons":"Моментен разход","speed":"Скорост","tripDist":"Изминато разстояние","navi":"Навигацията не е активна","coolant":"ОХЛАДИТЕЛНА ТЕЧНОСТ","boost":"НАЛЯГАНЕ НА ТУРБОТО","voltage":"НАПРЕЖЕНИЕ","sport":"СПОРТ","board":"БОРДОВИ КОМПЮТЪР","diag":"ДИАГНОСТИКА","setup":"НАСТРОЙКИ"}};
+function setLanguage(code){if(!uiText[code])code="sr";document.documentElement.lang=code;document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(uiText[code][k])el.textContent=uiText[code][k]});let s=document.getElementById("languageSelect");if(s)s.value=code;try{localStorage.setItem("opelCidLanguage",code)}catch(e){}updateTime()}
+function loadLanguage(){let c="sr";try{c=localStorage.getItem("opelCidLanguage")||"sr"}catch(e){}setLanguage(c)}
 </script>
 </body></html>
