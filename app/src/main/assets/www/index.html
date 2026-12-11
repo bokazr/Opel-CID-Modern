@@ -29,7 +29,7 @@ h1{font-size:19px;letter-spacing:1.6px;margin:6px 0 16px}.sub{color:var(--muted)
 .cidbuttons{display:flex;gap:8px;margin-top:14px}.cidbuttons button{flex:1}
 .screen{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center;color:#eee;font-family:"Courier New",monospace}
 .screen.show{display:flex}.screeninner{width:min(90vw,620px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:20px;border:1px solid #444}
-.opelmark{font-size:clamp(80px,23vw,150px);text-align:center;line-height:1;color:#eee}.opelmark span{display:block;font-size:17px;letter-spacing:7px;margin-top:10px}
+.opelmark{display:flex;align-items:center;justify-content:center;min-width:0}.opelmark img{display:block;width:clamp(105px,25vw,170px);height:auto;max-width:100%;object-fit:contain;filter:brightness(0) invert(1)}
 .sdata{text-align:right;font-size:clamp(19px,5vw,34px);line-height:1.8}.sdata small{font-size:14px}.screenhint{position:absolute;bottom:20px;color:#666;font-size:10px;letter-spacing:2px}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#101216;border-top:1px solid #343840;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .nav button{background:none;border:0;color:#9298a2;font-size:10px;padding:7px 2px}.nav button strong{display:block;font-size:11px;margin-top:5px}.nav button.active{color:#ff5555}
@@ -170,7 +170,7 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
 </div>
 <div id="screensaver" class="screen" onclick="hideSaver()">
  <div class="screeninner">
-  <div class="opelmark">⊗<span>OPEL</span></div>
+  <div class="opelmark"><img src="assets/opel-mark-white.png" alt="Opel"></div>
   <div class="sdata"><div id="sTime">11:08</div><div>+8.5 °C</div><div><small id="sDate">09.12.2026</small></div></div>
  </div>
  <div class="screenhint">TOUCH TO RETURN</div>
