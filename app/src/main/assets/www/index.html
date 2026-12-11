@@ -36,6 +36,14 @@ h1{font-size:19px;letter-spacing:1.6px;margin:6px 0 16px}.sub{color:var(--muted)
 .settingsrow{display:flex;justify-content:space-between;align-items:center;background:#171a20;padding:14px;border-radius:9px;margin:9px 0}
 input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
 .note{color:#8d929b;font-size:11px;line-height:1.5;margin-top:15px}
+#languageConfirm{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:22px;background:#000b}
+#languageConfirm.show{display:flex}
+.language-dialog{width:min(100%,360px);padding:22px;background:linear-gradient(160deg,#20232a,#101216);border:1px solid #454a54;border-top:3px solid var(--red);border-radius:12px;box-shadow:0 18px 55px #000c;text-align:center}
+.language-dialog p{margin:0 0 22px;color:#f2f2f0;font-size:16px;line-height:1.5}
+.language-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.language-dialog-actions button{padding:12px 8px;border-radius:8px;font-size:12px;font-weight:bold;letter-spacing:.5px}
+.language-dialog-actions .confirm-yes{border:1px solid var(--red);background:#8f2028;color:#fff}
+.language-dialog-actions .confirm-no{border:1px solid #555b65;background:#242830;color:#eee}
 @media(min-width:650px){main{padding:24px 28px 90px}.gauges{max-width:620px;margin:25px auto}.middata{max-width:700px;margin:auto}.toolbar{max-width:700px;margin:20px auto}.cid{max-width:680px;margin:auto}.cidbuttons{max-width:680px;margin:15px auto}}
 /* SPORT HOME – visual update based on the user's reference photo */
 .sportdash{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.72fr) minmax(0,1fr);gap:12px;align-items:center;margin:10px auto 8px;max-width:850px}
@@ -49,7 +57,7 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
 .sportgauge .unit{z-index:1;margin-top:7px;font-size:clamp(10px,1.6vw,14px);color:#d9dce2;letter-spacing:.5px}
 .sportgauge .name{display:none}
 .sportcenter{min-width:0;text-align:left}
-.sportlogo{height:48px;display:flex;justify-content:center;align-items:center}.sportlogo img{width:84px;height:48px;object-fit:contain;filter:drop-shadow(0 0 7px #c51d2855)}
+.sportlogo{height:48px;display:flex;justify-content:center;align-items:center}.sportlogo img{width:84px;height:48px;object-fit:contain;filter:brightness(0) saturate(100%) invert(18%) sepia(92%) saturate(4474%) hue-rotate(344deg) brightness(91%) contrast(103%) drop-shadow(0 0 7px #c51d2855)}
 .sportline{height:2px;background:linear-gradient(90deg,transparent,#d51f2b,transparent);margin:5px 0 10px}
 .sportstats{display:grid;gap:8px}
 .sportstat{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:7px;font-size:clamp(12px,1.9vw,19px);white-space:nowrap}
@@ -108,7 +116,7 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
      <div class="val" id="speed">0</div><div class="unit">km/h</div>
     </div>
     <div class="sportcenter">
-     <div class="sportlogo"><img src="assets/opel-emblem-red.png" alt="Opel"></div><div class="sportline"></div>
+     <div class="sportlogo"><img src="assets/opel-mark-white.png" alt="Opel"></div><div class="sportline"></div>
      <div class="sportstats">
       <div class="sportstat"><span class="ico">⛽</span><span class="number">5.8 l/100km</span></div>
       <div class="sportstat"><span class="ico">⛽</span><span class="number">620 km</span></div>
@@ -168,6 +176,15 @@ input[type=checkbox]{accent-color:#e33131;width:20px;height:20px}
   <button data-page="setup" onclick="go('setup')">⚙<strong data-i18n="setup">SETUP</strong></button>
  </nav>
 </div>
+<div id="languageConfirm" role="dialog" aria-modal="true" aria-labelledby="languageConfirmMessage">
+ <div class="language-dialog">
+  <p id="languageConfirmMessage"></p>
+  <div class="language-dialog-actions">
+   <button type="button" class="confirm-yes" onclick="confirmLanguageChange()"></button>
+   <button type="button" class="confirm-no" onclick="cancelLanguageChange()"></button>
+  </div>
+ </div>
+</div>
 <div id="screensaver" class="screen" onclick="hideSaver()">
  <div class="screeninner">
   <div class="opelmark"><img src="assets/opel-mark-white.png" alt="Opel"></div>
@@ -205,12 +222,36 @@ const languageConfirmText={
  bg:code=>"Искате ли да промените езика на "+languageName(code)+"?"
 };
 function languageName(code){const s=document.getElementById("languageSelect");const o=s&&Array.from(s.options).find(x=>x.value===code);return o?o.text:code}
+let pendingLanguage=null;
+const languageDialogLabels={
+ sr:{yes:"DA",no:"ODUSTANI"},en:{yes:"YES",no:"CANCEL"},de:{yes:"JA",no:"ABBRECHEN"},
+ fr:{yes:"OUI",no:"ANNULER"},es:{yes:"SÍ",no:"CANCELAR"},ro:{yes:"DA",no:"ANULEAZĂ"},
+ hu:{yes:"IGEN",no:"MÉGSE"},ru:{yes:"ДА",no:"ОТМЕНА"},el:{yes:"ΝΑΙ",no:"ΑΚΥΡΟ"},
+ bg:{yes:"ДА",no:"ОТКАЗ"}
+};
 function requestLanguage(code){
  const current=document.documentElement.lang||"sr";
  if(!uiText[code])code="sr";
  if(code===current)return;
+ pendingLanguage=code;
  const message=(languageConfirmText[current]||languageConfirmText.sr)(code);
- if(window.confirm(message)){setLanguage(code)}else{const s=document.getElementById("languageSelect");if(s)s.value=current}
+ const labels=languageDialogLabels[current]||languageDialogLabels.sr;
+ document.getElementById("languageConfirmMessage").textContent=message;
+ const buttons=document.querySelectorAll("#languageConfirm .language-dialog-actions button");
+ buttons[0].textContent=labels.yes;
+ buttons[1].textContent=labels.no;
+ document.getElementById("languageConfirm").classList.add("show");
+}
+function confirmLanguageChange(){
+ if(pendingLanguage)setLanguage(pendingLanguage);
+ pendingLanguage=null;
+ document.getElementById("languageConfirm").classList.remove("show");
+}
+function cancelLanguageChange(){
+ const current=document.documentElement.lang||"sr";
+ const s=document.getElementById("languageSelect");if(s)s.value=current;
+ pendingLanguage=null;
+ document.getElementById("languageConfirm").classList.remove("show");
 }
 function setLanguage(code){if(!uiText[code])code="sr";document.documentElement.lang=code;document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(uiText[code][k])el.textContent=uiText[code][k]});let s=document.getElementById("languageSelect");if(s)s.value=code;try{localStorage.setItem("opelCidLanguage",code)}catch(e){}updateTime()}
 function loadLanguage(){let c="sr";try{c=localStorage.getItem("opelCidLanguage")||"sr"}catch(e){}setLanguage(c)}
